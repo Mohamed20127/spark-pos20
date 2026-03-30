@@ -1,0 +1,51 @@
+{
+  "name": "spark-pos",
+  "version": "2.0.0",
+  "description": "Spark POS - Professional Restaurant Point of Sale",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:installer": "electron-builder --win nsis --x64",
+    "build:portable": "electron-builder --win portable --x64",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "build": {
+    "appId": "com.spark.pos",
+    "productName": "Spark POS",
+    "copyright": "Copyright 2026 Spark POS",
+    "directories": { "output": "dist", "buildResources": "assets" },
+    "files": ["electron/**/*","renderer/**/*","backend/**/*","config/**/*","node_modules/**/*","package.json"],
+    "asarUnpack": ["backend/**/*","config/**/*","node_modules/sql.js/**/*","node_modules/express/**/*","node_modules/cors/**/*","node_modules/multer/**/*","node_modules/xlsx/**/*","node_modules/qrcode/**/*","node_modules/jsonwebtoken/**/*","node_modules/bcryptjs/**/*"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "assets/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Spark POS",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "deleteAppDataOnUninstall": false
+    },
+    "electronVersion": "29.0.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.18.3",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "qrcode": "^1.5.3",
+    "sql.js": "^1.10.3",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^3.6.0",
+    "electron": "^29.0.0",
+    "electron-builder": "^24.9.1"
+  }
+}
